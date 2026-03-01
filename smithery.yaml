@@ -1,0 +1,21 @@
+# Smithery configuration for RailPush MCP Server
+# https://smithery.ai/docs/config
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      RAILPUSH_API_KEY:
+        type: string
+        title: RailPush API Key
+        description: "Your RailPush API key. Generate one at railpush.com → Settings → API Keys. Optional if using OAuth authentication."
+    required: []
+  commandFunction: |
+    (config) => ({
+      command: "npx",
+      args: ["-y", "railpush-mcp"],
+      env: {
+        RAILPUSH_API_KEY: config.RAILPUSH_API_KEY || ""
+      }
+    })

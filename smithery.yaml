@@ -1,21 +1,27 @@
 # Smithery configuration for RailPush MCP Server
-# https://smithery.ai/docs/config
+# Supports both stdio (local) and hosted HTTP (mcp.railpush.com/mcp)
 
 startCommand:
   type: stdio
   configSchema:
     type: object
     properties:
-      RAILPUSH_API_KEY:
+      railpushApiKey:
         type: string
         title: RailPush API Key
-        description: "Your RailPush API key. Generate one at railpush.com → Settings → API Keys. Optional if using OAuth authentication."
+        description: "Your RailPush API key. Get one at https://railpush.com → Settings → API Keys. Not required if using OAuth."
+      railpushApiUrl:
+        type: string
+        title: API URL
+        description: "RailPush API base URL. Defaults to https://apps.railpush.com"
+        default: "https://apps.railpush.com"
     required: []
-  commandFunction: |
+  commandFunction: |-
     (config) => ({
       command: "npx",
       args: ["-y", "railpush-mcp"],
       env: {
-        RAILPUSH_API_KEY: config.RAILPUSH_API_KEY || ""
+        RAILPUSH_API_KEY: config.railpushApiKey ?? "",
+        RAILPUSH_API_URL: config.railpushApiUrl ?? "https://apps.railpush.com"
       }
     })

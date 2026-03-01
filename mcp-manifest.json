@@ -1,0 +1,55 @@
+{
+  "name": "railpush",
+  "display_name": "RailPush",
+  "description": "Cloud platform with 218 MCP tools for deploying services, managing databases (PostgreSQL, MySQL, MongoDB, Redis, Meilisearch, S3), configuring domains, and scaling infrastructure.",
+  "version": "1.0.0",
+  "protocol_version": "2025-03-26",
+  "homepage": "https://railpush.com",
+  "repository": "https://github.com/Railpush/railpush-mcp",
+  "documentation": "https://railpush.com/docs#mcp",
+  "server_url": "https://mcp.railpush.com/mcp",
+  "transports": ["streamable-http", "sse"],
+  "auth": {
+    "type": "bearer",
+    "description": "API key from RailPush dashboard → Settings → API Keys"
+  },
+  "categories": ["cloud", "devops", "infrastructure", "databases"],
+  "tags": [
+    "paas", "cloud-platform", "deploy", "kubernetes",
+    "postgresql", "mysql", "mongodb", "redis", "meilisearch", "s3",
+    "autoscaling", "domains", "tls", "infrastructure-as-code",
+    "ai-agents", "heroku-alternative", "railway-alternative"
+  ],
+  "tool_count": 218,
+  "pricing": {
+    "free_tier": true,
+    "plans": [
+      { "name": "Free", "price": "$0/mo" },
+      { "name": "Starter", "price": "$7/mo" },
+      { "name": "Standard", "price": "$14/mo" },
+      { "name": "Pro", "price": "$28/mo" }
+    ]
+  },
+  "install": {
+    "hosted": {
+      "config": {
+        "mcpServers": {
+          "railpush": {
+            "url": "https://mcp.railpush.com/mcp",
+            "headers": {
+              "Authorization": "Bearer YOUR_API_KEY"
+            }
+          }
+        }
+      }
+    },
+    "local": {
+      "command": "node",
+      "args": ["build/index.js"],
+      "env": {
+        "RAILPUSH_API_KEY": "YOUR_API_KEY"
+      }
+    },
+    "cli": "claude mcp add railpush --url https://mcp.railpush.com/mcp --header \"Authorization: Bearer YOUR_API_KEY\""
+  }
+}

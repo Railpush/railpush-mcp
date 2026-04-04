@@ -8,6 +8,7 @@
   "repository": "https://github.com/Railpush/railpush-mcp",
   "documentation": "https://railpush.com/docs#mcp",
   "server_url": "https://mcp.railpush.com/mcp",
+  "tool_catalog_url": "https://raw.githubusercontent.com/Railpush/railpush-mcp/main/mcpnest-catalog.json",
   "transports": ["streamable-http", "sse"],
   "auth": {
     "type": "bearer",

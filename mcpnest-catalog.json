@@ -1,0 +1,4078 @@
+[
+  {
+    "name": "whoami",
+    "description": "Get the currently authenticated user's profile — name, email, workspace, and role. If authenticated via API key, also returns api_key_id and api_key_scopes (e.g. read, write, deploy, admin). Write queries require admin scope on the API key.",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "tool-registration",
+      "platform",
+      "account",
+      "api"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_api_version_info",
+    "description": "Get API version metadata (current version, supported pins, and pinning headers/query parameters).",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "tool-registration",
+      "platform",
+      "account",
+      "api"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_api_version_changelog",
+    "description": "Get API version changelog entries used for compatibility planning and migrations.",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "tool-registration",
+      "platform",
+      "account",
+      "api"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_rate_limit",
+    "description": "Get current API rate-limit state for this API key (limit, remaining, reset_at, window).",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "tool-registration",
+      "platform",
+      "account",
+      "api"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_services",
+    "description": "List services in the workspace with optional server-side filters. Use compact=true for MCP-friendly output (returns only id, name, type, status, plan, runtime, public_url, repo_url, branch, project_id, instances). Supports cursor pagination via limit/cursor.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service",
+    "description": "Get full details of a service by ID, including its configuration, status, public URL, and deploy settings.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_service",
+    "description": "Create a new service. Specify at minimum name + type. The service can be a web server, worker, cron job, or static site. repo_url and image_url are optional: you can create the service first, then deploy later via trigger_deploy, push_code, or update_service. This is especially useful for static sites: create_service({name, type:'static'}) then push_code(...) to upload the site files. Plan limits: free=1 service per workspace, s=10, m=25, l=50. For GPU workloads (ML inference, training, CUDA): set plan='gpu' ($49/mo) and use a CUDA base image (e.g. image_url='nvidia/cuda:12.6.3-runtime-ubuntu24.04'). The GPU node has an NVIDIA RTX 4000 Ada with 20GB VRAM. Check current count with list_services before creating if near limits. Note: if creating multiple resources, call sequentially rather than in parallel to avoid sibling-error cascading.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "clone_service",
+    "description": "Clone an existing service into a new service with optional configuration overrides. Optionally copies env vars/secrets from the source service.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_service",
+    "description": "Update a service's configuration. Only provided fields are changed. Use this to change branch, build/start commands, scaling plan, port, project assignment, and more.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_retention",
+    "description": "Get retention policy for service logs. Build log retention is enforced; runtime/request retention values are stored for policy tracking.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_service_retention",
+    "description": "Update service log retention windows. Values accept day numbers (e.g. 30) or strings like 30d, 12w, 6m, 1y.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_mtls",
+    "description": "Get per-service mTLS policy configuration for internal service-to-service traffic.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_service_mtls",
+    "description": "Configure per-service mTLS policy. strict mode enforces service allowlist via network policy; permissive mode stores policy without strict deny enforcement.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_access_control",
+    "description": "Get ingress access-control policy for a service (IP allowlist/blocklist mode, rules, and active CIDRs).",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_service_access_control",
+    "description": "Configure ingress IP access control for a service. Supports allowlist/blocklist modes, CIDR rules, optional expiry, and custom deny response.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_service_access_control_log",
+    "description": "List recent access-control policy change events for a service.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_service",
+    "description": "Delete a service using a safeguarded flow. First confirmation soft-deletes the service into a 72-hour recovery window. Optional hard_delete=true is only for permanent deletion after that window.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_service",
+    "description": "Restore a soft-deleted service from the recovery window. Restored services come back suspended and must be resumed to run.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restart_service",
+    "description": "Restart a running service. The existing containers are stopped and new ones started with the current image.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "suspend_service",
+    "description": "Suspend a service, stopping all its containers. The service remains configured and can be resumed later.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "resume_service",
+    "description": "Resume a suspended service, triggering a new deploy.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "services",
+      "deploy",
+      "apps"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "search_workspace_resources",
+    "description": "Search services, databases, and key-value stores in one call using a workspace-scoped query.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "search-bulk-operations",
+      "search",
+      "bulk-operations"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_workspace_topology",
+    "description": "Return a dependency graph for a workspace (nodes + edges) covering services, databases, and key-value stores.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_dependencies",
+    "description": "Return databases, key-value stores, and services a service depends on (detected via explicit links and env-var references).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database_connected_services",
+    "description": "List services connected to a database, including the env var / link source used to detect each connection.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database_impact",
+    "description": "Estimate blast radius for a database by listing affected services if that database becomes unavailable.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_update_services",
+    "description": "Apply the same service configuration updates to multiple services in one API call. Returns per-service status and errors.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_restart",
+    "description": "Restart multiple services at once. Returns results for each service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_deploy",
+    "description": "Trigger deploys for multiple services at once. Returns results for each service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_set_env_vars",
+    "description": "Update environment variables for multiple services in one API call. Supports merge mode (upsert/delete) and replace mode.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_suspend",
+    "description": "Suspend multiple services at once. Returns results for each service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_resume",
+    "description": "Resume multiple suspended services at once. Returns results for each service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "relationships-topology",
+      "topology",
+      "dependencies"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "trigger_deploy",
+    "description": "Trigger a new deploy for a service. Optionally specify a commit SHA or branch. The deploy builds the image from the repo and rolls it out.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "push_code",
+    "description": "Push source code directly to a service and trigger a build+deploy. No GitHub repo needed. This works well with create_service(...) first, then push_code(...), including for static sites. Example: create_service({name:'landing', type:'static'}) and then push_code({service_id, files:[{path:'index.html', content:'<!doctype html>...'}]}). Static services use the native static build path, serve uploaded files directly, and keep SPA index.html fallback routing. Send an array of files with path and content. Max 1MB total. For larger projects, use a Git repository instead.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_deploys",
+    "description": "List deploy history for a service with optional status/branch/time filtering. Supports cursor pagination via limit/cursor.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "wait_for_deploy",
+    "description": "Block until a deploy reaches a terminal state (live/failed/canceled) or timeout expires.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_deploy",
+    "description": "Get detailed information about a specific deploy, including build log, status, timing, and any Dockerfile override.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "rollback_deploy",
+    "description": "Rollback a service to a previous deploy. Creates a new deploy using the image from the specified deploy ID.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_deploy_queue_position",
+    "description": "Check a deploy's position in the build queue, including estimated wait time until execution starts.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "enable_github_actions_deploy_gate",
+    "description": "Enable GitHub Actions-gated auto-deploy for a service. Ensures auto_deploy is enabled and ignores push webhooks for this service until a successful workflow_run event is received.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "disable_github_actions_deploy_gate",
+    "description": "Disable GitHub Actions-gated auto-deploy for a service and return to push-webhook based auto-deploy behavior.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_github_actions_deploy_gate",
+    "description": "Get GitHub Actions deploy-gate status for a service, including effective deploy mode and workflow allowlist.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_deploy_automation_mode",
+    "description": "Set a service deploy automation mode: off, push, or GitHub Actions workflow-success gated deploys. Optionally provide workflow allowlist for workflow_success mode; if omitted, existing workflow allowlist is preserved.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_github_actions_deploy_workflows",
+    "description": "Set or clear the workflow allowlist used by GitHub Actions-gated deploys for a service. This updates allowlist env vars only and does not change deploy mode.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "deploys",
+      "deployments",
+      "ci-cd"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_env_vars",
+    "description": "List environment variables for a service. Secret values are masked. Supports cursor pagination via limit/cursor.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environment-variables",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_env_vars",
+    "description": "Set environment variables for a service. This is a bulk replace operation — provide all env vars the service should have. Existing vars not in the list are removed. To perform a destructive replace, set confirm_destructive=true. Use upsert_env_vars for additive updates.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environment-variables",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "upsert_env_vars",
+    "description": "Add or update environment variables for a service WITHOUT removing existing vars. Unlike set_env_vars (which replaces everything), this is additive — keys not in the list are left untouched. Optionally specify keys to delete.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environment-variables",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_service_disks",
+    "description": "List persistent disks attached to a service. Services may have at most one attached disk.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "persistent-disks",
+      "storage"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_service_disk",
+    "description": "Create or replace a service disk attachment. Requires a single-instance service; redeploy is required after changes.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "persistent-disks",
+      "storage"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_service_disk",
+    "description": "Delete the persistent disk attachment from a service. Redeploy is required after deletion.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "persistent-disks",
+      "storage"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_custom_domains",
+    "description": "List custom domains configured for a service. Supports cursor pagination via limit/cursor.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "custom-domains",
+      "domains",
+      "dns"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "add_custom_domain",
+    "description": "Add a custom domain to a service. You must point the domain's DNS (CNAME) to the service's public URL for verification and TLS provisioning. Optionally set redirect_target to make the domain 301-redirect to another URL (e.g. redirect apex to www).",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "custom-domains",
+      "domains",
+      "dns"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_custom_domain",
+    "description": "Remove a custom domain from a service. This will delete the TLS certificate and DNS configuration. Requires confirm_destructive=true.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "custom-domains",
+      "domains",
+      "dns"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_rewrite_rules",
+    "description": "List rewrite/proxy rules for a service. Rewrite rules let you route specific URL paths (e.g. /api/*) from one service to another service's backend.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "rewrite-proxy-rules",
+      "routing",
+      "reverse-proxy"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "add_rewrite_rule",
+    "description": "Add a rewrite/proxy rule to a service. Routes requests matching source_path on this service to dest_path on the destination service. Supports wildcard paths (e.g. /api/*).",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "rewrite-proxy-rules",
+      "routing",
+      "reverse-proxy"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_rewrite_rule",
+    "description": "Delete a rewrite/proxy rule from a service. Requires confirm_destructive=true.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "rewrite-proxy-rules",
+      "routing",
+      "reverse-proxy"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_databases",
+    "description": "List managed PostgreSQL databases in the workspace with optional server-side filters. Supports cursor pagination via limit/cursor.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_database",
+    "description": "Create a new managed PostgreSQL database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database",
+    "description": "Get database details and redacted connection strings (passwords are not returned by this endpoint).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_database_credentials",
+    "description": "Reveal plaintext credentials for a database. Use only when absolutely required; output may be stored in logs/conversation history.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "rotate_database_password",
+    "description": "Rotate a managed PostgreSQL database password. Returns the new plaintext password once and updates linked service connection URLs.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "query_database",
+    "description": "Run SQL against a managed PostgreSQL database. Default mode is read-only; set allow_write=true with acknowledge_risky_query=true for write-capable execution. Write queries require an API key with admin scope — check your API key permissions via whoami. Response always returns columns[] + rows[] arrays.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database_retention",
+    "description": "Get backup retention policy for a managed database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database_recovery_window",
+    "description": "Get the currently available point-in-time recovery window for a managed database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_database_retention",
+    "description": "Update backup retention windows for a managed database. Values accept day numbers or strings like 30d, 12w, 6m, 1y.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_database",
+    "description": "Update a database configuration (plan and deletion protection).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_update_databases",
+    "description": "Apply the same database updates to multiple databases in one API call. Returns per-database status and errors.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_database",
+    "description": "Delete a managed database using a safeguarded flow. First confirmation soft-deletes it into a 72-hour recovery window. Optional hard_delete=true is only for permanent deletion after that window.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_database",
+    "description": "Restore a database. With no extra fields, restores a soft-deleted database. With backup_id, restores from a specific backup. With target_time, performs time-targeted restore.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "clone_database",
+    "description": "Create a cloned database from the latest backup, a specific backup_id, or a target_time restore point. Supports plan overrides and optional sanitization rules.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_database_clone_status",
+    "description": "Get clone progress/status for a cloned database ID.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "trigger_backup",
+    "description": "Trigger an immediate backup of a database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_backups",
+    "description": "List backups for a database. Supports cursor pagination via limit/cursor.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_database_restores",
+    "description": "List recent database restore jobs (soft-delete restores and point-in-time restore jobs) for a database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_replicas",
+    "description": "List read replicas for a database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_replica",
+    "description": "Create a read replica of a database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "promote_replica",
+    "description": "Promote a read replica to a standalone primary database.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "enable_ha",
+    "description": "Enable high availability for a database. Creates a hot standby replica that auto-promotes on failure.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "databases-managed-postgresql",
+      "postgresql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_key_value_stores",
+    "description": "List managed Redis/key-value stores in the workspace with optional server-side filters. Supports cursor pagination via limit/cursor.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_key_value_store",
+    "description": "Create a new managed Redis/key-value store.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_key_value_store",
+    "description": "Get details of a Redis/key-value store with redacted credentials.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_key_value_credentials",
+    "description": "Reveal plaintext credentials for a Redis/key-value store. Use only when absolutely required; output may be stored in logs/conversation history.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_key_value_store",
+    "description": "Update a Redis/key-value store configuration (plan, maxmemory_policy, deletion protection).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_key_value_store",
+    "description": "Delete a Redis/key-value store using a safeguarded flow. First confirmation soft-deletes it into a 72-hour recovery window. Optional hard_delete=true is only for permanent deletion after that window.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_key_value_store",
+    "description": "Restore a soft-deleted Redis/key-value store from the recovery window.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "key-value-managed-redis",
+      "redis",
+      "key-value"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_mysql",
+    "description": "List managed MySQL instances in the workspace.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_mysql",
+    "description": "Create a new managed MySQL instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_mysql",
+    "description": "Get details of a MySQL instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_mysql_credentials",
+    "description": "Reveal plaintext credentials for a MySQL instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_mysql",
+    "description": "Update a MySQL instance (plan).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_mysql",
+    "description": "Delete a MySQL instance (soft-delete with 72h recovery).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_mysql",
+    "description": "Restore a soft-deleted MySQL instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mysql",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_mongodb",
+    "description": "List managed MongoDB instances in the workspace.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_mongodb",
+    "description": "Create a new managed MongoDB instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_mongodb",
+    "description": "Get details of a MongoDB instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_mongodb_credentials",
+    "description": "Reveal plaintext credentials for a MongoDB instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_mongodb",
+    "description": "Update a MongoDB instance (plan).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_mongodb",
+    "description": "Delete a MongoDB instance (soft-delete with 72h recovery).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_mongodb",
+    "description": "Restore a soft-deleted MongoDB instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "mongodb",
+      "databases"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_meilisearch",
+    "description": "List managed Meilisearch instances in the workspace.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_meilisearch",
+    "description": "Create a new managed Meilisearch full-text search instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_meilisearch",
+    "description": "Get details of a Meilisearch instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_meilisearch_credentials",
+    "description": "Reveal the master API key for a Meilisearch instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_meilisearch",
+    "description": "Update a Meilisearch instance (plan).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_meilisearch",
+    "description": "Delete a Meilisearch instance (soft-delete with 72h recovery).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_meilisearch",
+    "description": "Restore a soft-deleted Meilisearch instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "meilisearch",
+      "search"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_object_storage",
+    "description": "List managed S3-compatible object storage (MinIO) instances in the workspace.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_object_storage",
+    "description": "Create a new managed S3-compatible object storage (MinIO) instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_object_storage",
+    "description": "Get details of an object storage instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_object_storage_credentials",
+    "description": "Reveal S3 access key, secret key, and endpoint for an object storage instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_object_storage",
+    "description": "Update an object storage instance (plan).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_object_storage",
+    "description": "Delete an object storage instance (soft-delete with 72h recovery).",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_object_storage",
+    "description": "Restore a soft-deleted object storage instance.",
+    "category": "Data",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "object-storage-minio-s3-compatible",
+      "object-storage",
+      "s3",
+      "minio"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_logs",
+    "description": "Get runtime or deploy logs for a service. Supports text/regex search, time-window filtering, level filtering, and structured field filters.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_log_drains",
+    "description": "List log forwarding drains configured for a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_log_drain",
+    "description": "Create a log forwarding drain for a service (webhook, datadog, loki/grafana cloud, splunk, elasticsearch/opensearch).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_log_drain",
+    "description": "Delete a log forwarding drain from a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_log_drain_stats",
+    "description": "Get delivery stats for a log forwarding drain.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "test_log_drain",
+    "description": "Send a synthetic test log entry through a configured log drain.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_log_alerts",
+    "description": "List log-based alert rules configured for a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_log_alert",
+    "description": "Create a log-based alert rule for a service. Supports structured filters and/or regex pattern matching with threshold/window/cooldown.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_log_alert",
+    "description": "Update a log-based alert rule for a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_log_alert",
+    "description": "Delete a log-based alert rule from a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "logs",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_shell_session",
+    "description": "Create a persistent shell session for a service. Session cwd/env state is preserved between shell_exec calls.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "shell_exec",
+    "description": "Execute a command in an existing shell session. Session cwd/env state is updated after each command.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "close_shell_session",
+    "description": "Close a shell session and release its state.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_directory",
+    "description": "List files/directories in a service container path (read-only).",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "read_file",
+    "description": "Read a file from a service container (read-only, size-limited).",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "search_files",
+    "description": "Search files in a service container path using a glob pattern.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "terminal-shell-filesystem",
+      "terminal",
+      "shell",
+      "filesystem"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "start_ai_fix",
+    "description": "Start an automated AI fix session for a service that has a failed deploy. Can run in preview_only mode to return a proposed fix + diff without applying changes.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-fix",
+      "debugging"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_ai_fix_status",
+    "description": "Check the status of an AI fix session for a service.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-fix",
+      "debugging"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_ai_fix_diagnosis",
+    "description": "Get a plain-English diagnosis for the latest failed deploy (or a specific failed deploy) before applying AI auto-fix.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-fix",
+      "debugging"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "exec_command",
+    "description": "Execute a single command directly inside a running service container and return stdout/stderr synchronously.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "one-off-jobs",
+      "jobs",
+      "tasks"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "run_job",
+    "description": "Run a one-off command against a service's container. Useful for migrations, data fixes, shell commands, etc. The job runs asynchronously — use wait_for_job to block until completion.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "one-off-jobs",
+      "jobs",
+      "tasks"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_jobs",
+    "description": "List one-off jobs that have been run against a service. Supports cursor pagination via limit/cursor.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "one-off-jobs",
+      "jobs",
+      "tasks"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_job",
+    "description": "Get details of a one-off job, including its output logs, status, and exit code.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "one-off-jobs",
+      "jobs",
+      "tasks"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "wait_for_job",
+    "description": "Block until a one-off job completes (or times out). Returns the job with its output logs, status, and exit code. Similar to wait_for_deploy but for jobs.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "one-off-jobs",
+      "jobs",
+      "tasks"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_autoscaling_policy",
+    "description": "Get the autoscaling policy for a service.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "autoscaling",
+      "scaling"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_autoscaling_policy",
+    "description": "Set or update the autoscaling policy for a service. Configure min/max instances and CPU/memory scaling targets.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "autoscaling",
+      "scaling"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_blueprints",
+    "description": "List all blueprints (IaC definitions) in the workspace.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_blueprint",
+    "description": "Create a new blueprint from a Git repo. The repo should contain a railpush.yaml file that declares services and databases.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_blueprint",
+    "description": "Get blueprint details including its linked resources (services, databases) and their current statuses.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "sync_blueprint",
+    "description": "Sync a blueprint — re-reads the railpush.yaml from the repo and creates/updates/deletes services to match.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_blueprint",
+    "description": "Update a blueprint. Currently supports moving it to a project folder. Set folder_id to null to move to root.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_blueprint",
+    "description": "Delete a blueprint and its linked services. If the blueprint has linked services, confirm_destructive=true is required. Use dry_run=true to preview what would be deleted without actually deleting.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "blueprints-infrastructure-as-code",
+      "iac",
+      "blueprints"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_env_groups",
+    "description": "List all environment variable groups in the workspace. Env groups allow sharing env vars across multiple services.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_env_group",
+    "description": "Create a new environment variable group.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_env_group",
+    "description": "Get env group details.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_env_group",
+    "description": "Update an environment variable group (e.g. rename it).",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_env_group",
+    "description": "Delete an environment variable group. If the group is linked to services, confirm_destructive=true is required.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_env_group_vars",
+    "description": "List variables in an env group.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_env_group_vars",
+    "description": "Set variables in an env group. This is a bulk replace — provide all vars the group should have.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "link_service_to_env_group",
+    "description": "Link a service to an env group so it inherits the group's variables.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "unlink_service_from_env_group",
+    "description": "Unlink a service from an env group.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_env_group_linked_services",
+    "description": "List services linked to an env group. Set include_usage=true to return used/missing key details per linked service.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "env-groups-shared-environment-variables",
+      "env-groups",
+      "configuration"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_metrics",
+    "description": "Get current resource usage metrics (CPU, memory) for a service.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "metrics",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_metrics_history",
+    "description": "Get historical resource usage metrics (CPU, memory, network, HTTP) for a service. Returns time-series data points. Use step to control granularity (higher = fewer data points, faster response).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "metrics",
+      "observability"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_projects",
+    "description": "List all projects in the workspace. Projects organize services into logical groups.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "projects",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_project",
+    "description": "Create a new project to organize services into a logical group.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "projects",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_project",
+    "description": "Get details of a project, including its services and environments.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "projects",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_project",
+    "description": "Update a project's name or move it to a folder. Set folder_id to null to move to root.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "projects",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_project",
+    "description": "Delete a project. Services within the project are not deleted but will be unlinked. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "projects",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_project_folders",
+    "description": "List all project folders in the workspace. Folders organize projects into groups and can be nested (subfolders).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "project-folders",
+      "folders",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_project_folder",
+    "description": "Create a new project folder. Optionally nest it inside another folder by providing parent_id. Max nesting depth is 3 levels.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "project-folders",
+      "folders",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_project_folder",
+    "description": "Update a project folder's name or move it to a different parent folder.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "project-folders",
+      "folders",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_project_folder",
+    "description": "Delete a project folder. Sub-folders are cascade deleted. Projects in the folder are moved to root (unassigned).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "project-folders",
+      "folders",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_environments",
+    "description": "List environments (e.g. staging, production) for a project.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environments",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_environment",
+    "description": "Create a new environment within a project (e.g. staging, preview).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environments",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_environment",
+    "description": "Update an environment's properties (e.g. rename it).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environments",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_environment",
+    "description": "Delete an environment from a project. If the environment has services assigned, confirm_destructive=true is required.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "environments",
+      "organization"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_github_repos",
+    "description": "List GitHub repositories accessible to the connected GitHub account.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_github_branches",
+    "description": "List branches for a GitHub repository.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_github_workflows",
+    "description": "List GitHub Actions workflows for a repository. Use workflow names from this list when setting deploy gate allowlists.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_service_github_workflows",
+    "description": "List GitHub Actions workflows for a service's configured repository. Uses service-scoped API lookup.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_github_webhook_status",
+    "description": "Get GitHub webhook installation status for a service (installed, missing, or permission_denied), including repair eligibility.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "repair_service_github_webhook",
+    "description": "Repair (create or update) the GitHub webhook for a service's repository so RailPush receives push and workflow_run events.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_service_event_webhook",
+    "description": "Get deploy-event webhook configuration for a service, including enabled status, selected events, and whether a secret is configured.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_service_event_webhook",
+    "description": "Enable/disable and configure deploy-event webhook delivery for a service.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "test_service_event_webhook",
+    "description": "Send a signed test payload (`deploy.test`) to the configured service event webhook endpoint.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "github",
+      "git"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_templates",
+    "description": "List available verified service templates with optional category/query filters.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "templates",
+      "starter-projects"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_template",
+    "description": "Get full template details including resource topology.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "templates",
+      "starter-projects"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "deploy_template",
+    "description": "Deploy a template stack (services and optional managed datastores) into a workspace.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "templates",
+      "starter-projects"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_support_tickets",
+    "description": "List your support tickets with optional filters (status/category/component/tags/query).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "support-tickets",
+      "support",
+      "tickets"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_support_ticket",
+    "description": "Create a new support ticket. Supports structured category, component, and tags for better triage.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "support-tickets",
+      "support",
+      "tickets"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_support_ticket",
+    "description": "Get details and message history of a support ticket.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "support-tickets",
+      "support",
+      "tickets"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reply_to_support_ticket",
+    "description": "Add a reply message to an existing support ticket.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "support-tickets",
+      "support",
+      "tickets"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_support_ticket_tags",
+    "description": "Replace tags on one of your support tickets.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "support-tickets",
+      "support",
+      "tickets"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_ops_tickets",
+    "description": "List support tickets across all users (ops/admin). Filter by status/category/priority and search by subject/email/workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "search_ops_tickets",
+    "description": "Advanced search for ops tickets with metadata (total + facets), including date filters and sorting.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_ops_ticket",
+    "description": "Get full ticket details including all messages and internal notes (ops/admin). Shows creator email, workspace name, and internal messages that customers cannot see.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_support_ticket_status",
+    "description": "Update a support ticket's status, priority, category, or assignment (ops/admin). Use this to close, solve, or triage tickets.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "bulk_update_ops_tickets",
+    "description": "Bulk update multiple ops tickets at once (status/priority/category), with an optional customer-visible reason message.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reply_to_ticket_as_ops",
+    "description": "Reply to a support ticket as ops/admin. Can post public replies visible to the customer, or internal notes only visible to ops staff.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ops-support-tickets-admin-ops-role-required",
+      "ops",
+      "support"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_billing_overview",
+    "description": "Get billing overview including current plan, usage, credits, and payment method status.",
+    "category": "Business",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "billing",
+      "payments"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_registered_domains",
+    "description": "List all domains registered through RailPush's domain registrar.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_registered_domain",
+    "description": "Get details of a registered domain, including expiry, auto-renew status, and nameservers.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "search_domains",
+    "description": "Check domain availability and pricing. Returns whether the domain is available, the price, and alternative suggestions.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "register_domain",
+    "description": "Register a new domain through RailPush's domain registrar. The domain must be available (check with search_domains first).",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_domain_settings",
+    "description": "Update settings for a registered domain — toggle auto-renew, WHOIS privacy, or domain lock.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "renew_domain",
+    "description": "Manually renew a registered domain for another year.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_registered_domain",
+    "description": "Remove a registered domain from your account.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "transfer_domain_in",
+    "description": "Transfer a domain from another registrar to RailPush. Requires the domain name and the EPP/authorization code from the current registrar. The transfer typically takes 5-7 days and includes 1 year of renewal.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_domain_transfer_status",
+    "description": "Check the status of a domain transfer. Returns 'transferring', 'active' (completed), 'failed', or 'cancelled'.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_domain_auth_code",
+    "description": "Get the EPP/authorization code for a domain to transfer it out to another registrar. The domain must be active and unlocked (transfer lock disabled).",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_dns_records",
+    "description": "List DNS records for a registered domain.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_dns_record",
+    "description": "Create a DNS record for a registered domain.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_dns_record",
+    "description": "Update an existing DNS record for a registered domain.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_dns_record",
+    "description": "Delete a DNS record from a registered domain.",
+    "category": "Infrastructure",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "registered-domains",
+      "domains",
+      "registrar"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_workspace_members",
+    "description": "List all members of a workspace and their roles.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "add_workspace_member",
+    "description": "Invite a new member to a workspace by email.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_workspace_member_role",
+    "description": "Change a workspace member's role.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "remove_workspace_member",
+    "description": "Remove a member from a workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_workspace_retention",
+    "description": "Get workspace-level retention policy for audit logs, deploy history, and metric history.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_workspace_retention",
+    "description": "Update workspace retention windows. Values accept day numbers or strings like 30d, 12w, 6m, 1y.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_workspace_compliance",
+    "description": "Get workspace compliance guardrail policy (Phase 1): data residency preference, audit retention floor, encryption/MFA posture, session timeout, and IP allowlist requirement.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_workspace_compliance",
+    "description": "Update workspace compliance guardrails (Phase 1).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_workspace_compliance_report",
+    "description": "Generate a workspace compliance readiness report for soc2, hipaa, or gdpr controls (Phase 1 policy controls).",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "workspace-members",
+      "workspace",
+      "team"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_audit_logs",
+    "description": "List audit logs for a workspace. Shows who did what and when — service creates, deploys, config changes, member adds, etc. Supports cursor pagination via limit/cursor.",
+    "category": "Security",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "audit-logs",
+      "compliance"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_preview_environments",
+    "description": "List all preview environments — ephemeral environments created from pull requests.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "preview-environments",
+      "pull-requests"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_preview_environment",
+    "description": "Manually create or upsert a preview environment from a base service, with optional config/env var overrides and optional deploy trigger.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "preview-environments",
+      "pull-requests"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_preview_environment",
+    "description": "Update preview environment metadata and preview service overrides. Optionally trigger a redeploy.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "preview-environments",
+      "pull-requests"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_preview_environment",
+    "description": "Close a preview environment and remove its preview service resources.",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "preview-environments",
+      "pull-requests"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_promo_code",
+    "description": "Create a new promo code that gives account credit when redeemed.",
+    "category": "Business",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "promo-codes",
+      "marketing"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_promo_codes",
+    "description": "List all promo codes with redemption counts.",
+    "category": "Business",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "promo-codes",
+      "marketing"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_promo_code_redemptions",
+    "description": "List all redemptions for a specific promo code.",
+    "category": "Business",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "promo-codes",
+      "marketing"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_account",
+    "description": "Create a new RailPush account (for AI agents). Returns an API key and billing URL. Use email+password OR github_token.",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "agent-signup",
+      "authentication"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "agent_login",
+    "description": "Log in to an existing RailPush account and get an API key. Use email+password OR github_token.",
+    "category": "Platform",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "agent-signup",
+      "authentication"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_webhook",
+    "description": "Create a webhook to receive HTTP notifications for workspace events",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "webhooks",
+      "events"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_webhooks",
+    "description": "List all webhooks in the current workspace",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "webhooks",
+      "events"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_webhook",
+    "description": "Update a webhook's URL, secret, events, or active status",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "webhooks",
+      "events"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_webhook",
+    "description": "Delete a webhook",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "webhooks",
+      "events"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_webhook_deliveries",
+    "description": "List delivery attempts for a webhook (most recent first)",
+    "category": "Development",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "webhooks",
+      "events"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_team_members",
+    "description": "List all members in the current workspace with their roles",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "invite_team_member",
+    "description": "Invite a user to the workspace by email",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_pending_invites",
+    "description": "List pending workspace invitations",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "revoke_invite",
+    "description": "Revoke a pending workspace invitation",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "remove_team_member",
+    "description": "Remove a member from the workspace",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_openclaw_instance",
+    "description": "Create a managed OpenClaw AI assistant instance. Deploys an isolated OpenClaw web service with browser chat, optional Telegram or Discord connectivity, persistent storage, a RailPush-managed share link, and a RailPush-managed release track.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_openclaw_instances",
+    "description": "List all OpenClaw Cloud instances in the current workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_message_queues",
+    "description": "List managed RabbitMQ message queue instances in the workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_message_queue",
+    "description": "Create a new managed RabbitMQ message queue instance.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_message_queue",
+    "description": "Get details of a RabbitMQ message queue instance.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_message_queue_credentials",
+    "description": "Reveal plaintext credentials (AMQP URL, management URL, username, password) for a RabbitMQ instance. Use only when absolutely required.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_message_queue",
+    "description": "Delete a RabbitMQ message queue instance. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_functions",
+    "description": "List serverless functions in the workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_function",
+    "description": "Create a new serverless function.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_function",
+    "description": "Get details of a serverless function including its configuration and recent invocation stats.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "update_function",
+    "description": "Update a serverless function's source code, environment variables, timeout, or memory.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "invoke_function",
+    "description": "Invoke a serverless function synchronously and return its response.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_function",
+    "description": "Delete a serverless function. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_inference_endpoints",
+    "description": "List GPU inference endpoints for running ML models in the workspace.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_inference_endpoint",
+    "description": "Create a new GPU inference endpoint for serving an ML model. The cluster has an NVIDIA RTX 4000 Ada with 20GB VRAM.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_inference_endpoint",
+    "description": "Get details of a GPU inference endpoint including status, endpoint URL, and model config.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "reveal_inference_credentials",
+    "description": "Reveal the API key and endpoint URL for a GPU inference endpoint. Use only when absolutely required.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_inference_endpoint",
+    "description": "Delete a GPU inference endpoint. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_cdn_config",
+    "description": "Get the CDN configuration for a service, including cache TTL and purge-on-deploy settings.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "enable_cdn",
+    "description": "Enable CDN for a service. Configures edge caching with a specified TTL and optional auto-purge on each deploy.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "disable_cdn",
+    "description": "Disable CDN for a service. Traffic will bypass the edge cache and go directly to the origin.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "purge_cdn_cache",
+    "description": "Purge all cached content from the CDN for a service. Use after major content updates that require immediate propagation.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_private_networks",
+    "description": "List private networks in the workspace. Services in the same private network can communicate over an internal network without traversing the public internet.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "create_private_network",
+    "description": "Create a new private network. Services added to the same private network can reach each other via their internal hostnames.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "add_service_to_network",
+    "description": "Add a service to a private network so it can communicate with other services in that network.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "remove_service_from_network",
+    "description": "Remove a service from a private network.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "delete_private_network",
+    "description": "Delete a private network. All services are removed from the network before deletion. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "get_backup_policy",
+    "description": "Get the backup policy for a service, including schedule, retention window, and enabled state.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "set_backup_policy",
+    "description": "Set or update the backup policy for a service. Configure a cron schedule, retention window, and enable/disable automated backups.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "list_service_backups",
+    "description": "List available backups for a service. Returns backup IDs, timestamps, sizes, and statuses.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "trigger_service_backup",
+    "description": "Trigger an on-demand backup for a service immediately, outside of any scheduled backup window.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "restore_from_backup",
+    "description": "Restore a service from a specific backup. This replaces the service's current data with the backup snapshot. Requires confirm_destructive=true.",
+    "category": "Operations",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "team-invites",
+      "team",
+      "invites"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_list_personas",
+    "description": "List available brainstorm persona templates. Optionally filter by category (Business & Strategy, Technology & Engineering, Design & Creative, Science & Research, Legal & Compliance, Marketing & Growth, Domain Experts, Customer Perspective).",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_list_sessions",
+    "description": "List brainstorm sessions for the current workspace. Returns sessions with status, round progress, and free session count.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_create_session",
+    "description": "Create a new brainstorm session. Pick 2-12 personas (by template_id), describe an idea, and configure the LLM. Each persona can optionally use a different model. Provider is 'openrouter' (free, 3 sessions) or 'byok' (bring your own OpenRouter API key).",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_get_session",
+    "description": "Get a brainstorm session with its members, all messages, and summary. Use this to read the full discussion and results.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_start_session",
+    "description": "Start a brainstorm session that is in 'draft' status. This kicks off the multi-round AI discussion in the background. Poll for messages with brainstorm_poll_messages.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_poll_messages",
+    "description": "Poll for new messages in a running brainstorm session. Returns messages, current status, round number, and summary (if complete). Pass 'after' timestamp to get only new messages since last poll.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  },
+  {
+    "name": "brainstorm_delete_session",
+    "description": "Delete a brainstorm session and all its messages. Requires confirm_destructive=true.",
+    "category": "AI/ML",
+    "github_url": "https://github.com/Railpush/railpush-mcp",
+    "endpoint_url": "https://mcp.railpush.com/mcp",
+    "tags": [
+      "railpush",
+      "mcp",
+      "ai-brainstorm-roundtable",
+      "brainstorm",
+      "llm-workflows"
+    ],
+    "language": "TypeScript"
+  }
+]

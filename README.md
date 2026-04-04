@@ -34,6 +34,26 @@ With 276 tools, your AI agent gets full control of cloud infrastructure:
 | **Billing** | 5+ | Usage, invoices, plan management |
 | **AI Fix** | 2 | Auto-diagnose and fix broken deploys |
 
+## Machine-readable catalog
+
+For directories and integrations, this repo includes a generated machine-readable catalog of all 276 hosted tools:
+
+- [`mcpnest-catalog.json`](./mcpnest-catalog.json)
+
+Each entry includes:
+
+- `name`
+- `description`
+- `category`
+- `github_url`
+- `endpoint_url`
+- `tags`
+- `language`
+
+All catalog entries point to the same hosted RailPush MCP endpoint:
+
+- `https://mcp.railpush.com/mcp`
+
 ## Quick start
 
 ### Hosted server (recommended)

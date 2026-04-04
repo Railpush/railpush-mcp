@@ -1,7 +1,7 @@
 # RailPush MCP Server
 
 <p align="center">
-  <strong>218 MCP tools for deploying and managing cloud infrastructure</strong><br>
+  <strong>276 MCP tools for deploying and managing cloud infrastructure</strong><br>
   Connect Claude, Cursor, Windsurf, or any MCP client to a full PaaS platform.
 </p>
 
@@ -13,7 +13,7 @@
 
 ## What can your agent do?
 
-With 218 tools, your AI agent gets full control of cloud infrastructure:
+With 276 tools, your AI agent gets full control of cloud infrastructure:
 
 | Category | Tools | Examples |
 |----------|-------|---------|

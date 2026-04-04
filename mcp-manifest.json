@@ -1,7 +1,7 @@
 {
   "name": "railpush",
   "display_name": "RailPush",
-  "description": "Cloud platform with 218 MCP tools for deploying services, managing databases (PostgreSQL, MySQL, MongoDB, Redis, Meilisearch, S3), configuring domains, and scaling infrastructure.",
+  "description": "Cloud platform with 276 MCP tools for deploying services, managing databases (PostgreSQL, MySQL, MongoDB, Redis, Meilisearch, S3), configuring domains, and scaling infrastructure.",
   "version": "1.0.0",
   "protocol_version": "2025-03-26",
   "homepage": "https://railpush.com",
@@ -20,7 +20,7 @@
     "autoscaling", "domains", "tls", "infrastructure-as-code",
     "ai-agents", "heroku-alternative", "railway-alternative"
   ],
-  "tool_count": 218,
+  "tool_count": 276,
   "pricing": {
     "free_tier": true,
     "plans": [
